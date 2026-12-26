@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodLoop AI | Share Food, Spread Hope</title>
+<meta name="description" content="FoodLoop AI connects food donors, NGOs and volunteers to reduce food waste and deliver surplus food to communities in need.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root {
+  --green: #176b45;
+  --dark: #103d2b;
+  --light: #eaf5ed;
+  --orange: #f3a640;
+  --text: #25382e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #fbfdf9;
+}
+
+a { text-decoration: none; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #00000008;
+}
+
+.logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.logo span { color: var(--orange); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: #405448;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--green); }
+
+.nav-btn, .primary-btn {
+  background: var(--green);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .3s;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.hero {
+  min-height: 590px;
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 50px;
+  background: linear-gradient(120deg, #eaf5ed, #f9f8ed);
+}
+
+.tag {
+  display: inline-block;
+  color: var(--green);
+  background: #d6ebdb;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.12;
+  color: var(--dark);
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: var(--green); }
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #627269;
+  max-width: 540px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  border: 1px solid #a6b9aa;
+  padding: 12px 22px;
+  color: var(--dark);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.hero-image {
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px #17482b25;
+}
+
+.image-badge {
+  position: absolute;
+  bottom: 25px;
+  left: -25px;
+  background: white;
+  padding: 17px 22px;
+  border-radius: 13px;
+  box-shadow: 0 8px 25px #00000015;
+  font-weight: 700;
+  color: var(--green);
+}
+
+section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 37px;
+  color: var(--dark);
+  margin-bottom: 13px;
+}
+
+.section-heading p {
+  color: #758278;
+  line-height: 1.7;
+}
+
+.problem {
+  background: white;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: #f7faf6;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #edf1eb;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #17482b12;
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #e2f1e5;
+  border-radius: 13px;
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #738078;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.how {
+  background: var(--light);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.step {
+  text-align: center;
+  padding: 20px;
+}
+
+.step-number {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.step h3 {
+  color: var(--dark);
+  margin-bottom: 10px;
+  font-family: 'Outfit', sans-serif;
+}
+
+.step p {
+  color: #65776a;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.roles {
+  background: white;
+}
+
+.role-card {
+  background: #f8faf7;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #edf1eb;
+}
+
+.role-card .icon {
+  margin: 0 auto 18px;
+}
+
+.role-card h3 {
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.role-card p {
+  color: #738078;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.benefits {
+  background: #f5f8f1;
+}
+
+.benefit-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.benefit-layout img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.benefit-list h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  align-items: flex-start;
+}
+
+.check {
+  color: var(--green);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.benefit-item p {
+  color: #68776d;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.cta {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 80px 8%;
+}
+
+.cta h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: #c5d9ca;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.cta .primary-btn {
+  background: var(--orange);
+  color: #193d29;
+}
+
+footer {
+  background: #0b2e20;
+  color: #d4e3d8;
+  padding: 30px 8%;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer strong {
+  color: white;
+  font-size: 19px;
+}
+
+@media(max-width:850px) {
+  nav { gap: 12px; }
+  nav a { font-size: 12px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-image img { height: 300px; }
+  .benefit-layout { grid-template-columns: 1fr; }
+  .cards, .steps { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:550px) {
+  header { padding: 16px 5%; }
+  .logo { font-size: 20px; }
+  nav a:not(.nav-btn) { display: none; }
+  section { padding: 60px 6%; }
+  .hero { padding: 60px 6%; }
+  .hero h1 { font-size: 42px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .section-heading h2, .benefit-list h2 { font-size: 30px; }
+  .cta h2 { font-size: 32px; }
+  .image-badge { left: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌱 FoodLoop<span> AI</span></div>
+  <nav>
+    <a href="#problem">Our Mission</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#download" class="nav-btn">Get the App ↗</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="tag">🌍 TECHNOLOGY FOR A BETTER TOMORROW</span>
+    <h1>Share More.<br><span>Waste Less.</span><br>Feed Hope.</h1>
+    <p>
+      FoodLoop AI brings food donors, NGOs, and volunteers together
+      on one platform. We make surplus food sharing easier, faster,
+      and more meaningful for communities.
+    </p>
+    <div class="hero-buttons">
+      <a href="#download" class="primary-btn">Explore the App ↗</a>
+      <a href="#how" class="secondary-btn">Discover How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1000"
+         alt="Fresh food and vegetables">
+    <div class="image-badge">🌿 Small Actions. Big Impact.</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="section-heading">
+    <span class="tag">THE CHALLENGE</span>
+    <h2>Good Food Should Never Go to Waste</h2>
+    <p>
+      Surplus food and food insecurity exist side by side.
+      FoodLoop AI helps bridge this gap by connecting people
+      who have extra food with organizations that need it.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🥗</div>
+      <h3>Surplus Food</h3>
+      <p>Restaurants, events, and individuals may have extra food that can still be shared safely.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Disconnected Communities</h3>
+      <p>Donors and organizations need a simpler way to discover and coordinate available donations.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚚</div>
+      <h3>Delivery Coordination</h3>
+      <p>Volunteers help connect food donations with organizations and communities that need them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-heading">
+    <span class="tag">OUR PLATFORM</span>
+    <h2>Everything Connected in One Place</h2>
+    <p>A simple platform designed to make food donation coordination easier.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🍱</div>
+      <h3>Easy Food Donations</h3>
+      <p>Donors can add food details and make surplus food available for NGOs.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏢</div>
+      <h3>NGO Food Requests</h3>
+      <p>NGOs can browse available donations and request food through the app.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔔</div>
+      <h3>Live Updates</h3>
+      <p>Stay updated on donation requests and status changes through the application.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚴</div>
+      <h3>Volunteer Coordination</h3>
+      <p>Volunteers can help with food pickup and delivery coordination.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Simple Mobile Experience</h3>
+      <p>A user-friendly Android application designed for donors, NGOs, and volunteers.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔄</div>
+      <h3>Donation Tracking</h3>
+      <p>Follow donation progress from request and acceptance to delivery completion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-heading">
+    <span class="tag">SIMPLE PROCESS</span>
+    <h2>How FoodLoop AI Works</h2>
+    <p>Three connected roles. One meaningful mission.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Donate Food</h3>
+      <p>Food donors list their available surplus food through the application.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Request Food</h3>
+      <p>NGOs explore available donations and request the food they need.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Deliver with Care</h3>
+      <p>Volunteers coordinate pickup and delivery, helping food reach its destination.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USERS -->
+<section class="roles">
+  <div class="section-heading">
+    <span class="tag">WHO WE CONNECT</span>
+    <h2>One Platform, Three Communities</h2>
+    <p>Every role contributes to building a more responsible food-sharing ecosystem.</p>
+  </div>
+
+  <div class="cards">
+    <div class="role-card">
+      <div class="icon">🍽️</div>
+      <h3>Food Donors</h3>
+      <p>Individuals, restaurants, and organizations with surplus food to share.</p>
+    </div>
+    <div class="role-card">
+      <div class="icon">🏥</div>
+      <h3>NGOs</h3>
+      <p>Organizations that request and coordinate food donations for communities.</p>
+    </div>
+    <div class="role-card">
+      <div class="icon">💚</div>
+      <h3>Volunteers</h3>
+      <p>People who support pickup and delivery coordination to complete the journey.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="benefit-layout">
+    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1000"
+         alt="Volunteers helping distribute food">
+
+    <div class="benefit-list">
+      <span class="tag">OUR IMPACT</span>
+      <h2>Technology with a Human Purpose</h2>
+
+      <div class="benefit-item">
+        <span class="check">✓</span>
+        <p><strong>Reduce Food Waste</strong><br>Encourage sharing of surplus food that is safe to donate.</p>
+      </div>
+
+      <div class="benefit-item">
+        <span class="check">✓</span>
+        <p><strong>Improve Coordination</strong><br>Connect donors, NGOs, and volunteers through one platform.</p>
+      </div>
+
+      <div class="benefit-item">
+        <span class="check">✓</span>
+        <p><strong>Increase Visibility</strong><br>Make available donations and their progress easier to track.</p>
+      </div>
+
+      <div class="benefit-item">
+        <span class="check">✓</span>
+        <p><strong>Build Stronger Communities</strong><br>Encourage collaboration and responsible food sharing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="cta" id="download">
+  <span class="tag">JOIN THE FOODLOOP MOVEMENT</span>
+  <h2>Let's Make Every Meal Matter.</h2>
+  <p>
+    Be part of a community that believes surplus food can create
+    meaningful change. Download FoodLoop AI and explore the platform.
+  </p>
+  <a class="primary-btn"
+     href="https://expo.dev/artifacts/eas/ydPJ-1h6HWBJD0L_yWDsAWAO3Js4V0aw4qA1bCGYMAw.apk">
+     Download Android App ↓
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <strong>🌱 FoodLoop AI</strong>
+  <p>Reducing Food Waste. Connecting Communities. Spreading Hope.</p>
+  <p>Hackathon Project | 2026</p>
+  <p>Made with 💚 for a better tomorrow.</p>
+</footer>
+
+</body>
+</html>
